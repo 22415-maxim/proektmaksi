@@ -164,5 +164,5 @@ proektmaksi/
 ## 🔗 Линкове за предаване
 
 * **GitHub Хранилище**: [https://github.com/22415-maxim/proektmaksi](https://github.com/22415-maxim/proektmaksi)
-* **Docker Hub Backend Образ**: [https://hub.docker.com/r/maksimts1122/fitlog-backend](https://hub.docker.com/r/maksimts1122/fitlog-backend)
-* **Docker Hub Frontend Образ**: [https://hub.docker.com/r/maksimts1122/fitlog-frontend](https://hub.docker.com/r/maksimts1122/fitlog-frontend)
+* **Docker Hub Backend Образ**: [https://hub.docker.com/r/maksits1122/fitlog-backend](https://hub.docker.com/r/maksits1122/fitlog-backend)
+* **Docker Hub Frontend Образ**: [https://hub.docker.com/r/maksits1122/fitlog-frontend](https://hub.docker.com/r/maksits1122/fitlog-frontend)
