@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLog – Симулатор и Дневник за Тренировки</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <i data-lucide="activity" class="logo-icon"></i>
+                <div>
+                    <h1>FitLog</h1>
+                    <p class="subtitle">Интелигентен Дневник за Тренировки</p>
+                </div>
+            </div>
+            <div class="status-badge" id="api-status-badge">
+                <span class="status-dot status-connecting"></span>
+                <span id="api-status-text">Свързване с API...</span>
+            </div>
+        </header>
+
+        <!-- Stats Overview Row -->
+        <section class="stats-grid">
+            <div class="stats-card">
+                <div class="stats-info">
+                    <span class="stats-label">Общо Тренировки</span>
+                    <h3 id="stat-total-workouts">0</h3>
+                </div>
+                <div class="stats-icon-wrapper purple-glow">
+                    <i data-lucide="dumbbell"></i>
+                </div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-info">
+                    <span class="stats-label">Общо Време</span>
+                    <h3><span id="stat-total-duration">0</span> <span class="unit">мин</span></h3>
+                </div>
+                <div class="stats-icon-wrapper cyan-glow">
+                    <i data-lucide="clock"></i>
+                </div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-info">
+                    <span class="stats-label">Вдигнат Обем (Тонус)</span>
+                    <h3><span id="stat-total-volume">0</span> <span class="unit">кг</span></h3>
+                </div>
+                <div class="stats-icon-wrapper pink-glow">
+                    <i data-lucide="trending-up"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-grid">
+            <!-- Left Panel: Add Workout Form -->
+            <section class="glass-panel form-panel">
+                <div class="panel-header">
+                    <i data-lucide="plus-circle" class="panel-icon"></i>
+                    <h2>Добави Тренировка</h2>
+                </div>
+                <form id="workout-form">
+                    <div class="form-group">
+                        <label for="exercise-name">Име на упражнението</label>
+                        <input type="text" id="exercise-name" placeholder="Напр. Bench Press, Бягане" required autocomplete="off">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workout-type">Тип тренировка</label>
+                            <select id="workout-type" required>
+                                <option value="Strength">Силова (Strength)</option>
+                                <option value="Cardio">Кардио (Cardio)</option>
+                                <option value="Flexibility">Гъвкавост (Flexibility)</option>
+                                <option value="Balance">Баланс (Balance)</option>
+                                <option value="Other">Друга (Other)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="workout-date">Дата</label>
+                            <input type="date" id="workout-date">
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="strength-inputs">
+                        <div class="form-group">
+                            <label for="sets">Серии</label>
+                            <input type="number" id="sets" min="1" value="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reps">Повторения</label>
+                            <input type="number" id="reps" min="1" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Тежест (кг)</label>
+                            <input type="number" id="weight" min="0" step="0.5" value="60" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Времетраене (минути)</label>
+                        <input type="number" id="duration" min="1" value="45" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i data-lucide="save"></i>
+                        Запиши тренировката
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Analytics -->
+            <section class="glass-panel chart-panel">
+                <div class="panel-header">
+                    <i data-lucide="pie-chart" class="panel-icon"></i>
+                    <h2>Анализ и Статистики</h2>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Panel: Workouts Log List -->
+        <section class="glass-panel log-panel">
+            <div class="panel-header log-header">
+                <div class="title-with-icon">
+                    <i data-lucide="list" class="panel-icon"></i>
+                    <h2>История на Тренировките</h2>
+                </div>
+                <span class="log-count" id="log-count">0 записани</span>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Упражнение</th>
+                            <th>Тип</th>
+                            <th>Серии x Повт.</th>
+                            <th>Тежест</th>
+                            <th>Времетраене</th>
+                            <th>Общо Тегло</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="workouts-table-body">
+                        <!-- Dynamic rows will be inserted here -->
+                        <tr class="empty-state-row">
+                            <td colspan="8" class="empty-state">
+                                <i data-lucide="dumbbell" class="empty-icon"></i>
+                                <p>Все още няма добавени тренировки. Започнете сега!</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 FitLog. Проект за Курсово Задание по "Контейнеризация и Оркестрация".</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i data-lucide="info" id="toast-icon"></i>
+        <span id="toast-message">Успешна операция!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

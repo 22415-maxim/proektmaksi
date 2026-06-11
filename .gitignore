@@ -1,0 +1,15 @@
+# FitLog Gitignore
+node_modules/
+npm-debug.log
+.env
+.env.local
+.env.*.local
+
+# Docker volumes and temp database files
+pgdata/
+.docker-db/
+
+# Operating System Files
+Thumbs.db
+desktop.ini
+.DS_Store
